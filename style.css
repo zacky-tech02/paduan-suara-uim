@@ -1,0 +1,112 @@
+/* palette:
+   light yellow:  #FFF8C6
+   white:         #FFFFFF
+   maroon (merah maron): #7B1E1E
+   accent (darker maroon): #5E1414
+*/
+
+:root{
+  --bg: #FFF8C6;
+  --card: #FFFFFF;
+  --maroon: #7B1E1E;
+  --maroon-dark: #5E1414;
+  --muted: #6b6b6b;
+  --focus: rgba(123,30,30,0.12);
+}
+
+*{box-sizing: border-box;}
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, var(--bg) 0%, #fffdf1 100%);
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  color: var(--maroon-dark);
+}
+
+/* Card */
+.container {
+  background: var(--card);
+  width: 380px;
+  border-radius: 14px;
+  padding: 26px;
+  box-shadow: 0 10px 30px rgba(123,30,30,0.06);
+  border: 1px solid rgba(123,30,30,0.06);
+}
+
+/* Heading */
+h2 {
+  text-align: center;
+  margin: 0 0 18px;
+  font-size: 20px;
+  line-height: 1.15;
+  color: var(--maroon);
+}
+
+/* Form layout */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+label {
+  font-size: 13px;
+  color: var(--maroon);
+  margin-top: 8px;
+}
+
+/* Inputs */
+input, select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(123,30,30,0.10);
+  background: #fff;
+  font-size: 14px;
+  outline: none;
+  transition: box-shadow 0.15s, border-color 0.15s, transform 0.06s;
+}
+
+input::placeholder { color: #b8b8b8; }
+
+input:focus, select:focus {
+  box-shadow: 0 6px 18px var(--focus);
+  border-color: var(--maroon);
+  transform: translateY(-1px);
+}
+
+/* Button */
+button {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(180deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+  color: var(--card);
+  font-weight: 600;
+  font-size: 15px;
+  box-shadow: 0 8px 18px rgba(123,30,30,0.14);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s;
+}
+
+button:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(123,30,30,0.18); }
+button:active { transform: translateY(0); opacity: 0.95; }
+
+/* Small helper text or links (if needed) */
+.small {
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* Responsive */
+@media (max-width: 420px) {
+  .container { width: 100%; padding: 18px; border-radius: 12px; }
+  h2 { font-size: 18px; }
+}

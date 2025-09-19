@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Pendaftaran Paduan Suara UIM</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Formulir Pendaftaran<br>Paduan Suara UIM</h2>
+    <form id="formPendaftaran">
+      <label>Nama Lengkap</label>
+      <input type="text" name="nama" placeholder="Masukkan nama lengkap" required>
+
+      <label>NIM</label>
+      <input type="text" name="nim" placeholder="Masukkan NIM" required>
+
+      <label>Program Studi</label>
+      <input type="text" name="prodi" placeholder="Masukkan Program Studi" required>
+
+      <label>No. HP/WA</label>
+      <input type="tel" name="hp" placeholder="08xxxxxxxxxx" required>
+
+      <label>Jenis Suara</label>
+      <select name="suara" required>
+        <option value="">-- Pilih --</option>
+        <option value="Sopran">Sopran</option>
+        <option value="Alto">Alto</option>
+        <option value="Tenor">Tenor</option>
+        <option value="Bass">Bass</option>
+      </select>
+
+      <button type="submit">Daftar</button>
+    </form>
+  </div>
+
+  <script>
+    // Ganti URL di bawah ini dengan URL Web App dari Google Apps Script
+    const scriptURL = "https://script.google.com/macros/s/AKfycbwczYTjrbOF8Y3x4T1ni7Hw4H0DW05fCQ5pIzK-wdYPEhqePVGcjeB-z7L6OWCtt2gO/exec";
+
+    document.getElementById("formPendaftaran").addEventListener("submit", e => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const data = Object.fromEntries(formData.entries());
+
+      fetch(scriptURL, {
+        method: "POST",
+        body: JSON.stringify(data)
+      })
+      .then(res => {
+        alert("✅ Pendaftaran berhasil!");
+        e.target.reset();
+      })
+      .catch(err => alert("❌ Terjadi kesalahan: " + err));
+    });
+  </script>
+</body>
+</html>
